@@ -190,7 +190,7 @@ The npm dependency audit reported zero known vulnerabilities after updating the 
 - **Backend:** https://nimbuslab-11uk.onrender.com/
 - **Health Endpoint:** https://nimbuslab-11uk.onrender.com/health
 - **GitHub Repository:** https://github.com/VARNITASHRIVASTAVA/NimbusLab
-- **Demo Video:** [INSERT DEMO VIDEO LINK]
+- **Demo Video:** (https://drive.google.com/file/d/1oCrig_NQcXUYO40vgcjrlRh1YdZLqmfd/view?usp=drivesdk)
 - **Architecture Diagram:** [View Architecture](docs/Architecture.png)
 
 ## 8. Declaration and AI Usage
