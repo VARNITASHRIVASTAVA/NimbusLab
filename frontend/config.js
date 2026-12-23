@@ -1,3 +1,1 @@
-// Leave blank for local use. For Vercel, set your Render HTTPS API URL,
-// e.g. window.NIMBUS_API = "https://your-service.onrender.com";
-window.NIMBUS_API = "";
+window.NIMBUS_API = "https://nimbuslab-11uk.onrender.com";
