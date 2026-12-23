@@ -1,124 +1,209 @@
-# NimbusLab
+# NimbusLab – Mini IaaS Cloud Console
 
-## 1. Project overview
-- **Name:** NimbusLab
-- **Student:** [YOUR NAME]
-- **University roll number:** [YOUR ROLL NUMBER]
-- **Problem:** 1 - NimbusLab
-- **Summary:** Simulated IaaS console for VM provisioning, resource pooling, tenant isolation and measured billing.
+## 1. Project Overview
 
-This is an educational simulation: no real VMs are provisioned and no actual money is charged. Review and personalize the AI-assisted baseline before submission. The college's personal-variant mapping was not supplied; confirm it with your instructor, then apply it in `backend/config.js` or the appropriate module.
+- **Student Name:** Varnita Shrivastava
+- **University Roll Number:** 2500321540217
+- **Problem Chosen:** Problem 1 – NimbusLab
+- **Course:** Fundamental Cloud Computing (25VA302)
+- **Project Summary:** A simulated IaaS console for VM provisioning, resource allocation, tenant isolation and usage-based billing.
 
-## 2. System parameters
-All official parameters live in `backend/config.js`.
+NimbusLab simulates a cloud infrastructure management platform that enables administrators and tenants to manage virtual machines, monitor resources and calculate usage-based costs. All virtual machines and billing operations are simulated.
+
+## 2. System Parameters
 
 | Parameter | Value |
 |---|---|
 | Physical hosts | 4 |
-| CPU per host | 16 physical cores |
-| CPU overcommit | 1.5 (24 allocatable vCPU per host) |
-| RAM per host | 32 GB; no overcommit |
-| Default placement | Best-Fit; admin can choose First-Fit |
-| CPU charge | ₹3 per vCPU-hour |
-| RAM charge | ₹0.50 per GB-hour |
-| OS catalogue | Ubuntu, Debian, Windows Server, Rocky Linux |
+| Physical CPU cores per host | 16 |
+| RAM per host | 32 GB |
+| CPU overcommit ratio | 1.5 |
+| Virtual CPU per host | 24 vCPU |
+| Total virtual CPU capacity | 96 vCPU |
+| Total RAM capacity | 128 GB |
+| Default placement algorithm | Best-Fit |
+| Alternative placement algorithm | First-Fit |
+| CPU billing rate | ₹3/vCPU/hour |
+| RAM billing rate | ₹0.50/GB/hour |
 
-Best-Fit minimizes the sum of normalized remaining CPU and RAM after placement, with host ID as a tie-breaker; First-Fit uses host order. After consolidation, either algorithm prefers fitting powered-on hosts before waking an empty powered-off host. This preference is a documented design choice. A restarted VM first attempts its original host. If that host cannot fit it, the active policy places it elsewhere, or the server rejects it. The simulation records all running periods at millisecond precision.
+All system parameters are defined in `backend/config.js` for easy configuration.
 
-## 3. Technical architecture
+### Implemented Features
 
-![Cloud deployment architecture](docs/Architecture.png)
+- Physical host monitoring dashboard.
+- Virtual machine creation and resource allocation.
+- Best-Fit and First-Fit placement algorithms.
+- VM start, stop and termination.
+- Live VM migration.
+- Administrator and tenant authentication.
+- Tenant isolation.
+- Event logging and usage-based billing.
+- REST API.
+- Persistent cloud database.
 
-| Layer | Technology | Service model and purpose |
-|---|---|---|
-| Frontend | Plain HTML, CSS and JavaScript on Vercel | Managed static hosting (PaaS-like); serves browser UI |
-| Backend | Node.js + Express on Render | PaaS; hosts REST API, placement, lifecycle and billing logic |
-| Database | MongoDB Atlas | Managed database / DBaaS (a PaaS specialization); persists hosts, VMs, policy, events and snapshots |
-| Object storage | Not needed | No file uploads |
-| Simulated cloud | NimbusLab | IaaS concepts: virtual hosts, pooled resources, self-service and usage metering |
+### Bonus Features
 
-The frontend is deliberately framework-free (allowed by the brief), so there is no React build step. Express serves the same frontend for local practice. Three fixed educational accounts are configured through environment variables: admin, tenant1 and tenant2. Passwords are salted and hashed in memory at process startup; only signed 8-hour session credentials reach the browser. The env variable named JWT_SECRET is a signing secret for a compact HMAC token (not a standards-compliant JWT). Tenant authorization is enforced on every backend request. No application data relies on the browser or server disk for the cloud deployment.
+- Host consolidation with estimated energy savings.
+- Historical resource utilization heatmap.
 
-MongoDB stores the small simulation as a single document: a read/modify/replace uses its revision number for atomic compare-and-swap. Under concurrent requests the loser re-reads and retries; the entire resource allocation and event history update commits together. Local mode uses a serialized file store for practice only.
+## 3. Technical Architecture
 
-## 4. Proof of zero cost
-Planned platforms: Vercel Hobby, Render free web service, MongoDB Atlas M0/free tier and a public GitHub repository. Follow the institution's no-card policy. Platform availability and quotas must be confirmed during deployment. **Student: confirm below only after your own deployment:**
-- [ ] I used only the free plans listed above.
-- [ ] I entered no payment card and started no paid plan.
-- [ ] I verified the real frontend, API and database remained operational.
+![NimbusLab Architecture](docs/Architecture.png)
 
-## 5. Scaling to 800 users
-Static frontend assets can be cached at the edge. The Express API is stateless in MongoDB mode, so more API instances can accept requests. MongoDB persists the shared state and its revision guard prevents over-allocation even across instances. A free API instance, password hashing, database connection limits and contention on the one simulator document are potential bottlenecks. Free-tier cold starts may add latency. The API returns 503 after bounded retries under heavy contention. A production implementation would separate hosts/VMs/events into indexed collections, use database transactions or per-host atomic counters and background metering, paginate logs, introduce a distributed rate limiter and load-test scaling. The current project is a small educational simulation, not a measured guarantee for 800 simultaneous users. Capacity stays at four hosts even with 800 users; extra VM requests must be rejected when no host fits. The sample caps at 1,000 VM records and 15,000 events to avoid unbounded document growth; actual capacity depends on record size.
+| Layer | Technology | Deployment Platform | Service Model |
+|---|---|---|---|
+| Frontend | HTML, CSS, JavaScript | Vercel | Managed hosting / PaaS |
+| Backend | Node.js, Express.js | Render | PaaS |
+| Database | MongoDB | MongoDB Atlas | DBaaS |
+| Version control | Git | GitHub | SaaS |
 
-## 6. Setup and API
+The frontend communicates with the backend through HTTPS REST APIs. The backend handles authentication, VM placement, lifecycle management, migration and billing. MongoDB Atlas provides persistent storage for virtual machines, physical hosts, events and utilization records.
 
-### Windows quick start
-1. Extract ZIP. Open the inner NimbusLab folder in VS Code.
-2. Confirm `node -v` is at least 20. Use Node.js LTS.
-3. Double-click `setup.bat` (or run `npm ci` then `npm run setup`).
-4. Open the generated `.env` (never upload it). Copy the admin password.
-5. Double-click `start.bat` or run `npm start`. Open http://localhost:5000.
-6. Sign in as Administrator using ADMIN_PASSWORD. Use TENANT1_PASSWORD or TENANT2_PASSWORD for other accounts.
-7. Run `npm test` or `test.bat`. Stop the server with Ctrl+C.
+NimbusLab demonstrates the IaaS service model while running on managed public cloud services.
 
-No database setup is required for local practice. Data persists in ignored `data/state.json`. This is not eligible as cloud persistence for assessment. For actual deployment, use MongoDB mode; local data will not automatically migrate. Local mode is a single-process development mode, not safe for multiple workers. To reset practice data, stop the server and delete only `data/state.json` after making a backup if desired.
+## 4. Proof of Zero Cost
 
-### Environment variables
-
-| Name | Purpose |
+| Cloud Service | Plan |
 |---|---|
-| PORT | Local server port, Render supplies its own |
-| STORE | local for practice, mongodb for assessed cloud deployment |
-| MONGO_URI | Atlas connection string with DB user and encoded password |
-| MONGO_DB | Database name, e.g. nimbuslab |
-| JWT_SECRET | Random secret of at least 32 characters; generated by setup |
+| Vercel | Hobby |
+| Render | Free Web Service |
+| MongoDB Atlas | Free Cluster |
+| GitHub | Free Public Repository |
+
+I used free-tier cloud services for this project.
+
+Payment declaration: [Confirm that no payment card was entered and no paid plan was started.]
+
+## 5. Scaling to 800 Users
+
+If 800 users access NimbusLab simultaneously, the backend and database may experience increased request volume and resource contention.
+
+The application uses a stateless backend with persistent MongoDB storage. Atomic, revision-based database updates prevent simultaneous VM requests from over-allocating resources.
+
+The application could be scaled using:
+
+- Horizontal scaling of backend instances.
+- Load balancing.
+- Database indexing and optimized queries.
+- Connection pooling.
+- Distributed rate limiting.
+- Content delivery networks.
+
+The existing free-tier deployment and single-document database design may become bottlenecks under heavy traffic. Supporting 800 concurrent users would require further optimization and load testing.
+
+## 6. Setup and API Documentation
+
+### Prerequisites
+
+- Node.js (version 24 recommended)
+- VS Code
+- Git
+- MongoDB Atlas account
+
+### Local Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/VARNITASHRIVASTAVA/NimbusLab.git
+cd NimbusLab
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Generate the environment configuration:
+
+```bash
+npm run setup
+```
+
+Configure the `.env` file with the required environment variables.
+
+Start the application:
+
+```bash
+npm start
+```
+
+Open http://localhost:5000 in your browser.
+
+For Windows, `setup.bat` and `start.bat` are also provided.
+
+### Environment Variables
+
+| Variable | Purpose |
+|---|---|
+| PORT | Backend server port |
+| STORE | Local or MongoDB storage mode |
+| MONGO_URI | MongoDB connection string |
+| MONGO_DB | Database name |
+| JWT_SECRET | Session token signing secret |
 | ADMIN_PASSWORD | Administrator password |
 | TENANT1_PASSWORD | Tenant 1 password |
 | TENANT2_PASSWORD | Tenant 2 password |
-| ROLL_NO | Full university roll number |
-| FRONTEND_ORIGIN | Exact Vercel URL origin, with https and no trailing slash |
+| ROLL_NO | University roll number |
+| FRONTEND_ORIGIN | Authorized frontend URL |
 
-All variable names are in `.env.example`. Render supplies RENDER_GIT_COMMIT; for other deployment systems set GIT_COMMIT to the actual deployed commit hash.
+Sensitive credentials are stored in environment variables and excluded from the GitHub repository.
 
-### REST API
-Authenticated endpoints require `Authorization: Bearer <token>`. Responses are JSON.
+### REST API Endpoints
 
-| Method | Endpoint | Access / body |
+| Method | Endpoint | Description |
 |---|---|---|
-| GET | /health | Public; roll_no, problem, commit, database and status |
-| POST | /api/auth/login | Public; username, password |
-| GET | /api/me | Current account |
-| GET | /api/config | Config and visible tenants |
-| GET | /api/dashboard | Consistent snapshot of accessible data |
-| GET | /api/hosts | Admin |
-| GET | /api/vms | Admin sees all, tenants see own |
-| POST | /api/vms | name, tenant, cpu (integer), ram (integer), image; tenant account cannot spoof ownership |
-| PATCH | /api/vms/:id | action: start, stop, terminate, migrate; migrate requires admin and targetHost |
-| GET | /api/tenants/:id/bill | Admin or matching tenant; includes every running period |
-| GET | /api/events | Role-filtered last 200 events |
-| GET | /api/settings | Active policy |
-| PATCH | /api/settings | Admin; policy: Best-Fit or First-Fit |
-| GET | /api/history | Admin; resource history |
-| POST | /api/consolidate | Admin; estimated energy savings |
+| GET | `/health` | Service health and deployment information |
+| POST | `/api/auth/login` | Authenticate user |
+| GET | `/api/me` | Current user information |
+| GET | `/api/config` | System configuration |
+| GET | `/api/dashboard` | Dashboard information |
+| GET | `/api/hosts` | Physical host information |
+| GET | `/api/vms` | List virtual machines |
+| POST | `/api/vms` | Create a virtual machine |
+| PATCH | `/api/vms/:id` | Start, stop, terminate or migrate a VM |
+| GET | `/api/tenants/:id/bill` | Tenant usage and billing |
+| GET | `/api/events` | Event history |
+| GET | `/api/settings` | Placement policy |
+| PATCH | `/api/settings` | Update placement policy |
+| GET | `/api/history` | Resource utilization history |
+| POST | `/api/consolidate` | Consolidate physical hosts |
 
-Example VM: `{"name":"Python Lab","tenant":"tenant1","cpu":4,"ram":8,"image":"Ubuntu 24.04 LTS"}`.
-Example migration: `{"action":"migrate","targetHost":"host-2"}`.
-Errors: 400 malformed input, 401 invalid session, 403 restricted operation, 404 inaccessible or absent VM, 409 resource/lifecycle conflict, 503 contention.
+Protected endpoints require authentication.
 
-### Deployment
-Read [Windows and deployment guide](docs/SETUP_GUIDE.md) and complete your roll number, GitHub link and cloud environment values. Verify that `/health` returns the correct hash and `database: "mongodb"` and that test accounts can sign in from the Vercel site.
+### Testing
 
-### Bonus features
-- **Consolidation:** evacuates low-utilization hosts only if all running VMs can fit; powers down empty hosts while retaining at least one online host. A new VM may wake a host. Energy saving uses a clearly labelled assumption of 200 W per powered-on host; not real telemetry.
-- **Heatmap:** last 120 event-driven utilization snapshots (UI shows latest 20). Hover for timestamp and allocated CPU/RAM percentage. Not periodic measured workload telemetry.
-- Auto-scaling and optional AI provisioning are not implemented.
+Run the automated test suite:
 
-## 7. Important links
-Fill these after deploying, not before.
-- Live demo: [YOUR VERCEL URL]
-- Backend health: [YOUR RENDER URL]/health
-- GitHub repository: [YOUR PUBLIC REPO URL]
-- Demo video: [YOUR VIDEO URL]
+```bash
+npm test
+```
 
-## 8. Declaration
-AI assistance: ChatGPT generated the initial source code, automated tests, UI, architecture and setup/viva documentation. Student must review, test, personalize and explain the implementation, and disclose any other tools. Do not make a claim of wholly unaided authorship. Confirm the personal roll-number variant and permitted commit window with the official class group. Complete the college's declaration truthfully only when you meet its requirements.
+**Automated test results:** 9 tests passed, 0 failed.
+
+The npm dependency audit reported zero known vulnerabilities after updating the MongoDB driver.
+
+## 7. Important Links
+
+- **Live Application:** https://nimbuslab-frontend-seven.vercel.app/
+- **Backend:** https://nimbuslab-11uk.onrender.com/
+- **Health Endpoint:** https://nimbuslab-11uk.onrender.com/health
+- **GitHub Repository:** https://github.com/VARNITASHRIVASTAVA/NimbusLab
+- **Demo Video:** [INSERT DEMO VIDEO LINK]
+- **Architecture Diagram:** [View Architecture](docs/Architecture.png)
+
+## 8. Declaration and AI Usage
+
+This project was developed for the Cloud Hackathon 2026 under Problem 1 – NimbusLab.
+
+ChatGPT was used to generate the initial source code, user interface, automated tests, architecture diagram and documentation, and to assist with debugging and deployment instructions.
+
+I personally configured the development environment, connected MongoDB Atlas, resolved deployment issues, uploaded the project to GitHub and deployed the application using Render and Vercel.
+
+I acknowledge the AI assistance used in this project and take responsibility for reviewing, testing, understanding and personalizing the implementation before submission.
+
+**Student:** Varnita Shrivastava
+
+**University Roll Number:** 2500321540217
+**Branch-Section:** CSE-DS A
