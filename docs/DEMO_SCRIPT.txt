@@ -1,0 +1,15 @@
+NIMBUSLAB | Suggested 2–3 minute demonstration (record your own actual app)
+
+0:00–0:20 Introduce yourself, roll number and Problem 1. Say that NimbusLab simulates an IaaS provider, not actual VMs. Show frontend and backend links.
+
+0:20–0:45 Sign in as admin. Show four physical hosts, 16 physical cores, overcommit 1.5 → 24 vCPU per host, 32 GB non-overcommitted RAM. Explain Best-Fit and First-Fit.
+
+0:45–1:15 Create VM for tenant1: 4 vCPU, 8 GB, Ubuntu. Show new host utilization, stop/restart, and a live migration to another host. Try a too-large request and show rejection.
+
+1:15–1:45 Show event log and usage bill. Explain ₹3/vCPU-hour + ₹0.50/GB-hour, measured only while running. Sign out and show tenant2 cannot see tenant1's VM or bill.
+
+1:45–2:05 As admin, open Efficiency. Show the event-driven heatmap; click Consolidate hosts and explain estimated energy savings.
+
+2:05–2:30 Show /health with roll number, problem 1 and deployed commit, MongoDB persistence, and architecture diagram. State your genuine AI assistance and what you personally reviewed or changed.
+
+Do not display passwords, MongoDB connection strings, signing secrets or any credentials. Demonstrate live tested behavior. If a feature fails, fix it before recording; do not claim it works when it does not.

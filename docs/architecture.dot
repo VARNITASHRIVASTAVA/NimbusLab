@@ -1,0 +1,14 @@
+digraph Nimbus {
+ graph [bgcolor="#f6f8fc",pad="0.45",nodesep="0.42",ranksep="0.55",fontname="DejaVu Sans",label="NIMBUSLAB  |  Cloud deployment architecture",labelloc=t,fontsize=22,fontcolor="#15243c"];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=13,color="#b3c5df",fillcolor="white",fontcolor="#15243c",margin="0.22,0.14"];
+ edge [fontname="DejaVu Sans",fontsize=11,color="#627c9f",fontcolor="#365375",arrowsize=.75];
+ admin [label="Administrator\nFull infrastructure access"];
+ tenant [label="Tenant\nOwn VMs and bill only"];
+ {rank=same;admin;tenant;}
+ frontend [label="VERCEL  •  Managed static hosting\nHTML / CSS / JavaScript console",fillcolor="#e7efff",color="#638ce7"];
+ backend [label="RENDER  •  PaaS\nNode.js + Express REST API\nAuthentication and tenant checks\nPlacement, lifecycle, billing, consolidation",fillcolor="#ede9ff",color="#967bd6"];
+ database [label="MONGODB ATLAS  •  DBaaS\nHosts, VMs, policy, event log, snapshots\nAtomic revision-guarded state updates",fillcolor="#e3f5ef",color="#52aa93"];
+ admin -> frontend [label="HTTPS"]; tenant -> frontend [label="HTTPS"];
+ frontend -> backend [label="HTTPS / JSON / signed token",dir=both];
+ backend -> database [label="TLS / MongoDB driver",dir=both];
+}

@@ -1,0 +1,14 @@
+NIMBUSLAB - Windows quick start
+================================
+1. Extract this ZIP completely.
+2. Open the NimbusLab folder in VS Code.
+3. Double-click setup.bat. It installs packages and creates .env.
+4. Open .env in VS Code and copy ADMIN_PASSWORD. Keep this file private.
+5. Double-click start.bat. Browse http://localhost:5000 and log in as Administrator.
+6. For tests, double-click test.bat.
+
+This starts LOCAL PRACTICE mode, not final cloud deployment.
+Read docs/SETUP_GUIDE.md for MongoDB Atlas, GitHub, Render and Vercel.
+README.md follows the college template. Fill your name, roll number, actual links and declarations. Confirm the assigned personal variant with your faculty.
+
+Important: Node 20+ is required. AI-assisted source must be reviewed, tested, personalized and declared.
